@@ -1,0 +1,8 @@
+﻿# dependencias base (paso a paso iremos agregando)
+pandas>=2.0
+python-dotenv>=1.0
+SQLAlchemy>=2.0
+psycopg2-binary>=2.9
+streamlit>=1.30
+plotly>=5.0
+pyarrow>=14.0
