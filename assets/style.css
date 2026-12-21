@@ -1,0 +1,175 @@
+/* ============================================================
+   Sales Data Engineering - estilos UI
+   Funciona dentro del componente HTML y en la app de Streamlit.
+   Respeta prefers-reduced-motion.
+   ============================================================ */
+
+:root {
+  --sd-bg: #0f172a;
+  --sd-bg-2: #1e293b;
+  --sd-accent: #14b8a6;
+  --sd-accent-2: #22d3ee;
+  --sd-text: #f8fafc;
+  --sd-muted: #cbd5e1;
+  --sd-border: rgba(148, 163, 184, 0.28);
+  --sd-radius: 16px;
+}
+
+/* ---------- Hero ---------- */
+.sd-wrap {
+  font-family: Inter, "Segoe UI", system-ui, -apple-system, sans-serif;
+  width: 100%;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 10px 14px 0 14px;
+  box-sizing: border-box;
+}
+
+.sd-hero {
+  position: relative;
+  overflow: hidden;
+  padding: 24px 28px;
+  border-radius: var(--sd-radius);
+  background:
+    radial-gradient(500px circle at var(--mx, 80%) var(--my, 10%), rgba(34, 211, 238, 0.20), transparent 45%),
+    linear-gradient(135deg, var(--sd-bg) 0%, var(--sd-bg-2) 58%, #0b3b2e 100%);
+  border: 1px solid var(--sd-border);
+  color: var(--sd-text);
+  box-shadow: 0 14px 38px rgba(15, 23, 42, 0.28);
+  transition: transform 220ms ease, box-shadow 220ms ease;
+}
+
+.sd-hero:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 18px 46px rgba(15, 23, 42, 0.38);
+}
+
+.sd-hero h1 {
+  margin: 0 0 8px 0;
+  font-size: clamp(1.7rem, 3.2vw, 2.5rem);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+.sd-hero p {
+  margin: 6px 0;
+  color: var(--sd-muted);
+  font-size: 0.98rem;
+}
+
+.sd-badges {
+  margin-top: 14px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.sd-badge {
+  display: inline-block;
+  padding: 5px 11px;
+  border-radius: 999px;
+  background: rgba(20, 184, 166, 0.16);
+  border: 1px solid rgba(45, 212, 191, 0.35);
+  color: #ccfbf1;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+/* ---------- Selector de esquema ---------- */
+.sd-schema-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 12px;
+  margin-top: 14px;
+}
+
+.sd-schema-card {
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+  padding: 14px 16px;
+  border-radius: 14px;
+  border: 1px solid var(--sd-border);
+  background:
+    radial-gradient(320px circle at var(--mx, 50%) var(--my, 50%), rgba(34, 211, 238, 0.14), transparent 55%),
+    rgba(15, 23, 42, 0.72);
+  color: var(--sd-text);
+  transition: transform 200ms ease, border-color 200ms ease, box-shadow 200ms ease;
+  user-select: none;
+}
+
+.sd-schema-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(34, 211, 238, 0.55);
+  box-shadow: 0 12px 26px rgba(8, 145, 178, 0.18);
+}
+
+.sd-schema-card.active {
+  border-color: var(--sd-accent);
+  box-shadow: 0 0 0 2px rgba(20, 184, 166, 0.25), 0 12px 26px rgba(8, 145, 178, 0.20);
+}
+
+.sd-schema-card h3 {
+  margin: 0 0 6px 0;
+  font-size: 0.98rem;
+}
+
+.sd-schema-card p {
+  margin: 0;
+  font-size: 0.82rem;
+  color: var(--sd-muted);
+}
+
+.sd-schema-output {
+  margin-top: 11px;
+  min-height: 22px;
+  font-size: 0.84rem;
+  color: #99f6e4;
+}
+
+/* ---------- Streamlit global ---------- */
+div[data-testid="stAppViewContainer"] {
+  background:
+    radial-gradient(900px circle at 90% -10%, rgba(20, 184, 166, 0.08), transparent 45%),
+    radial-gradient(700px circle at -10% 20%, rgba(34, 211, 238, 0.06), transparent 45%);
+}
+
+div[data-testid="stSidebar"] {
+  border-right: 1px solid rgba(148, 163, 184, 0.18);
+}
+
+div[data-testid="stMetric"] {
+  border: 1px solid rgba(148, 163, 184, 0.20);
+  border-radius: 14px;
+  padding: 12px 14px;
+  background: rgba(15, 23, 42, 0.04);
+  transition: transform 180ms ease, box-shadow 180ms ease;
+}
+
+div[data-testid="stMetric"]:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px rgba(15, 23, 42, 0.12);
+}
+
+div[data-testid="stExpander"] {
+  border-radius: 14px !important;
+  overflow: hidden;
+}
+
+div[data-testid="stForm"] {
+  border: 1px solid rgba(148, 163, 184, 0.22);
+  border-radius: 16px;
+  padding: 18px;
+}
+
+/* ---------- Accesibilidad ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .sd-hero,
+  .sd-schema-card,
+  div[data-testid="stMetric"],
+  div[data-testid="stForm"] {
+    transition: none !important;
+    transform: none !important;
+  }
+}

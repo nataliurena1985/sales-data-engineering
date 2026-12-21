@@ -1,5 +1,6 @@
 ﻿import streamlit as st
 from auth import login_requerido
+from src.ui import inject_global_styles, render_header
 
 st.set_page_config(
     page_title="Sales Data Engineering",
@@ -7,46 +8,14 @@ st.set_page_config(
     layout="wide",
 )
 
+# --- Diseño (HTML/CSS/JS) ---
+inject_global_styles()
+render_header()
+st.caption("Proyecto paso a paso: extracción → transformación → carga → análisis. Arquitectura Medallion (Bronze/Silver/Gold).")
+
 # --- Autenticación ---
 if not login_requerido():
     st.stop()
-
-# --- Portada ---
-st.markdown(
-    """
-    <style>
-    .hero {
-        padding: 1.2rem 1.4rem;
-        border-radius: 14px;
-        background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #0b3b2e 100%);
-        color: #f8fafc;
-        margin-bottom: 1rem;
-        border: 1px solid #334155;
-    }
-    .hero h1 { margin: 0 0 0.25rem 0; font-size: 2rem; }
-    .hero p  { margin: 0.15rem 0; color: #cbd5e1; }
-    .badge {
-        display: inline-block; padding: 0.2rem 0.6rem; margin-right: 0.35rem;
-        border-radius: 999px; background: #134e4a; color: #ccfbf1; font-size: 0.8rem;
-    }
-    </style>
-    <div class="hero">
-        <h1>📊 Sales Data Engineering</h1>
-        <p>Plataforma de ingeniería de datos para extracción, transformación, procesamiento y análisis de ventas.</p>
-        <p>
-            <span class="badge">Python</span>
-            <span class="badge">ETL / ELT</span>
-            <span class="badge">SQL Server / Supabase</span>
-            <span class="badge">Redpanda</span>
-            <span class="badge">Databricks</span>
-            <span class="badge">Delta Lake</span>
-        </p>
-    </div>
-    """,
-    unsafe_allow_html=True,
-)
-
-st.caption("Proyecto paso a paso: extracción → transformación → carga → análisis. Arquitectura Medallion (Bronze/Silver/Gold).")
 
 # --- Sidebar ---
 with st.sidebar:
@@ -56,7 +25,7 @@ with st.sidebar:
     st.divider()
     st.write("**Estado del proyecto**")
     st.success("Paso 1: Extracción ✅")
-    st.info("Paso 2: Transformación ⏳")
+    st.success("Paso 2: Transformación ✅")
     st.success("Paso 3: Carga en la nube ✅")
     st.info("Paso 4: Dashboard ⏳")
 
