@@ -31,7 +31,8 @@ Construir una arquitectura de datos que integre procesos Batch y Streaming, util
 - Dimensiones: `DimCalendar`, `DimChannel`, `DimProduct`, `DimStores`
 
 ## Estructura
-- `app.py` - Dashboard Streamlit
+- `app.py` - Dashboard Streamlit (dark premium, Supabase; redirige a `login.py` si no hay sesión)
+- `login.py` - Página de login premium glassmorphism (RGB teal, animación fadeUp)
 - `auth.py` / `usuarios.py` - Autenticación básica del dashboard
 - `etl/` - Extract, Transform, Validation, Load, Pipeline
 - `src/` - Configuración, conexiones y utilidades UI (`src/ui.py`)
@@ -45,7 +46,8 @@ Construir una arquitectura de datos que integre procesos Batch y Streaming, util
 ## Ejecución (paso a paso)
 ```powershell
 cd C:\Users\Claudia\Desktop\sales_data_v2
-python -m streamlit run app.py --server.address 0.0.0.0 --server.port 8501 # Dashboard
+python -m streamlit run login.py --server.address 0.0.0.0 --server.port 8501 # Login -> Dashboard
+# Usuario: admin / Contraseña: admin123
 # Nota: los datos se consultan desde Supabase (.env), no desde CSV locales.
 ```
 
