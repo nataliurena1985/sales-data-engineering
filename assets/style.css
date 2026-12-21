@@ -9,6 +9,13 @@
   --sd-bg-2: #1e293b;
   --sd-accent: #14b8a6;
   --sd-accent-2: #22d3ee;
+  --sd-accent-rgb: 20, 184, 166;
+  --sd-accent2-rgb: 34, 211, 238;
+  --sd-bs-primary: #0d6efd;
+  --sd-bs-success: #198754;
+  --sd-bs-info: #0dcaf0;
+  --sd-bs-warning: #ffc107;
+  --sd-bs-danger: #dc3545;
   --sd-text: #f8fafc;
   --sd-muted: #cbd5e1;
   --sd-border: rgba(148, 163, 184, 0.28);
@@ -31,8 +38,8 @@
   padding: 24px 28px;
   border-radius: var(--sd-radius);
   background:
-    radial-gradient(500px circle at var(--mx, 80%) var(--my, 10%), rgba(34, 211, 238, 0.20), transparent 45%),
-    linear-gradient(135deg, var(--sd-bg) 0%, var(--sd-bg-2) 58%, #0b3b2e 100%);
+    radial-gradient(500px circle at var(--mx, 80%) var(--my, 10%), rgba(var(--sd-accent2-rgb), 0.24), transparent 45%),
+    linear-gradient(135deg, var(--sd-bg) 0%, var(--sd-bg-2) 58%, rgba(var(--sd-accent-rgb), 0.22) 100%);
   border: 1px solid var(--sd-border);
   color: var(--sd-text);
   box-shadow: 0 14px 38px rgba(15, 23, 42, 0.28);
@@ -68,8 +75,8 @@
   display: inline-block;
   padding: 5px 11px;
   border-radius: 999px;
-  background: rgba(20, 184, 166, 0.16);
-  border: 1px solid rgba(45, 212, 191, 0.35);
+  background: rgba(var(--sd-accent-rgb), 0.18);
+  border: 1px solid rgba(var(--sd-accent2-rgb), 0.42);
   color: #ccfbf1;
   font-size: 0.78rem;
   font-weight: 600;
@@ -92,7 +99,7 @@
   border-radius: 14px;
   border: 1px solid var(--sd-border);
   background:
-    radial-gradient(320px circle at var(--mx, 50%) var(--my, 50%), rgba(34, 211, 238, 0.14), transparent 55%),
+    radial-gradient(320px circle at var(--mx, 50%) var(--my, 50%), rgba(var(--sd-accent2-rgb), 0.18), transparent 55%),
     rgba(15, 23, 42, 0.72);
   color: var(--sd-text);
   transition: transform 200ms ease, border-color 200ms ease, box-shadow 200ms ease;
@@ -101,13 +108,13 @@
 
 .sd-schema-card:hover {
   transform: translateY(-4px);
-  border-color: rgba(34, 211, 238, 0.55);
-  box-shadow: 0 12px 26px rgba(8, 145, 178, 0.18);
+  border-color: rgba(var(--sd-accent2-rgb), 0.75);
+  box-shadow: 0 12px 26px rgba(var(--sd-accent-rgb), 0.22);
 }
 
 .sd-schema-card.active {
   border-color: var(--sd-accent);
-  box-shadow: 0 0 0 2px rgba(20, 184, 166, 0.25), 0 12px 26px rgba(8, 145, 178, 0.20);
+  box-shadow: 0 0 0 2px rgba(var(--sd-accent-rgb), 0.28), 0 12px 26px rgba(var(--sd-accent-rgb), 0.24);
 }
 
 .sd-schema-card h3 {
@@ -126,6 +133,59 @@
   min-height: 22px;
   font-size: 0.84rem;
   color: #99f6e4;
+}
+
+/* ---------- Paleta de colores (Bootstrap + custom) ---------- */
+.sd-palette {
+  margin-top: 14px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+.sd-palette-label {
+  color: var(--sd-muted);
+  font-size: 0.82rem;
+  margin-right: 4px;
+}
+
+.sd-color-btn {
+  --chip: var(--sd-accent);
+  border-radius: 999px !important;
+  border: 1px solid rgba(148, 163, 184, 0.35) !important;
+  background: rgba(15, 23, 42, 0.55) !important;
+  color: var(--sd-text) !important;
+  padding: 6px 12px !important;
+  font-size: 0.78rem !important;
+  transition: transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease;
+}
+
+.sd-color-btn i {
+  color: var(--chip);
+  margin-right: 5px;
+}
+
+.sd-color-btn:hover {
+  transform: translateY(-2px);
+  border-color: var(--chip) !important;
+}
+
+.sd-color-btn.active {
+  border-color: var(--chip) !important;
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--chip) 30%, transparent);
+}
+
+/* Bootstrap dentro del componente: mantener legibilidad sobre fondo oscuro */
+.sd-hero .badge,
+.sd-schema-card .badge {
+  font-weight: 600;
+}
+
+.sd-schema-output.alert {
+  background: rgba(var(--sd-accent-rgb), 0.10) !important;
+  border: 1px solid rgba(var(--sd-accent-rgb), 0.32) !important;
+  color: #ccfbf1 !important;
 }
 
 /* ---------- Streamlit global ---------- */
@@ -167,6 +227,7 @@ div[data-testid="stForm"] {
 @media (prefers-reduced-motion: reduce) {
   .sd-hero,
   .sd-schema-card,
+  .sd-color-btn,
   div[data-testid="stMetric"],
   div[data-testid="stForm"] {
     transition: none !important;

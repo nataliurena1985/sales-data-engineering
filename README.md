@@ -18,7 +18,7 @@ Construir una arquitectura de datos que integre procesos Batch y Streaming, util
 - `auth.py` / `usuarios.py` - Autenticación básica del dashboard
 - `etl/` - Extract, Transform, Validation, Load, Pipeline
 - `src/` - Configuración, conexiones y utilidades UI (`src/ui.py`)
-- `assets/` - HTML/CSS/JS del diseño (`style.css`, `script.js`)
+- `assets/` - Diseño: `header.html`, `style.css`, `script.js` (Bootstrap 5 + Bootstrap Icons por CDN)
 - `kafka/` - Productor de eventos
 - `databricks/` - Notebooks/scripts Bronze/Silver/Gold
 - `pages/` - Páginas del dashboard

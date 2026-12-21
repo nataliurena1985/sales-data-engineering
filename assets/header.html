@@ -1,0 +1,76 @@
+<div class="sd-wrap container-fluid px-0">
+  <section class="sd-hero rounded-4 shadow-lg">
+    <div class="d-flex flex-wrap align-items-center justify-content-between gap-2">
+      <h1 class="mb-0">📊 Sales Data Engineering</h1>
+      <span class="badge rounded-pill text-bg-light text-dark">Bootstrap 5 · UI</span>
+    </div>
+    <p class="mt-2 mb-0">Plataforma de ingeniería de datos para extracción, transformación, procesamiento y análisis de ventas.</p>
+
+    <div class="sd-badges mt-3">
+      <span class="sd-badge badge rounded-pill text-bg-dark">Python</span>
+      <span class="sd-badge badge rounded-pill text-bg-dark">ETL / ELT</span>
+      <span class="sd-badge badge rounded-pill text-bg-dark">SQL Server / Supabase</span>
+      <span class="sd-badge badge rounded-pill text-bg-dark">Redpanda</span>
+      <span class="sd-badge badge rounded-pill text-bg-dark">Databricks</span>
+      <span class="sd-badge badge rounded-pill text-bg-dark">Delta Lake</span>
+    </div>
+
+    <div class="sd-palette" role="group" aria-label="Paleta de colores">
+      <span class="sd-palette-label"><i class="bi bi-palette me-1"></i>Colores:</span>
+      <button type="button" class="btn btn-sm sd-color-btn active"
+              data-accent="#14b8a6" data-accent-2="#22d3ee"
+              data-rgb="20, 184, 166" data-rgb-2="34, 211, 238"
+              style="--chip:#14b8a6"><i class="bi bi-droplet-fill"></i>Teal</button>
+      <button type="button" class="btn btn-sm sd-color-btn"
+              data-accent="#8b5cf6" data-accent-2="#c084fc"
+              data-rgb="139, 92, 246" data-rgb-2="192, 132, 252"
+              style="--chip:#8b5cf6"><i class="bi bi-stars"></i>Violeta</button>
+      <button type="button" class="btn btn-sm sd-color-btn"
+              data-accent="#f59e0b" data-accent-2="#fbbf24"
+              data-rgb="245, 158, 11" data-rgb-2="251, 191, 36"
+              style="--chip:#f59e0b"><i class="bi bi-sun-fill"></i>Ámbar</button>
+      <button type="button" class="btn btn-sm sd-color-btn"
+              data-accent="#f43f5e" data-accent-2="#fb7185"
+              data-rgb="244, 63, 94" data-rgb-2="251, 113, 133"
+              style="--chip:#f43f5e"><i class="bi bi-heart-fill"></i>Rosa</button>
+      <button type="button" class="btn btn-sm sd-color-btn"
+              data-accent="#3b82f6" data-accent-2="#60a5fa"
+              data-rgb="59, 130, 246" data-rgb-2="96, 165, 250"
+              style="--chip:#3b82f6"><i class="bi bi-info-circle-fill"></i>Azul</button>
+    </div>
+  </section>
+
+  <div class="sd-schema-grid row g-3 mt-1">
+    <div class="col-md-4">
+      <div class="sd-schema-card card h-100 active" tabindex="0"
+           data-detail="Batch: CSV/Supabase → ETL → Medallion (Bronze/Silver/Gold) → Dashboard.">
+        <div class="card-body">
+          <h3 class="h6 mb-2"><i class="bi bi-gear-wide-connected me-2"></i>Batch</h3>
+          <p class="small mb-0 text-white-50">Datos históricos, validación y agregaciones.</p>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="sd-schema-card card h-100" tabindex="0"
+           data-detail="Streaming: evento de venta → Redpanda (Kafka API) → consumidor → Delta Lake.">
+        <div class="card-body">
+          <h3 class="h6 mb-2"><i class="bi bi-lightning-charge me-2"></i>Streaming</h3>
+          <p class="small mb-0 text-white-50">Eventos en tiempo real con Redpanda.</p>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="sd-schema-card card h-100" tabindex="0"
+           data-detail="Medallion: Bronze conserva, Silver limpia, Gold prepara datasets analíticos.">
+        <div class="card-body">
+          <h3 class="h6 mb-2"><i class="bi bi-layers me-2"></i>Medallion</h3>
+          <p class="small mb-0 text-white-50">Capas Bronze, Silver y Gold con Delta Lake.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="sd-schema-output" class="sd-schema-output alert alert-success py-2 px-3 mb-0 mt-3" role="status">
+    Batch: CSV/Supabase → ETL → Medallion (Bronze/Silver/Gold) → Dashboard.
+  </div>
+</div>

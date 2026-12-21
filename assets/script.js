@@ -22,6 +22,7 @@
 
   bindGlow(".sd-hero");
   bindGlow(".sd-schema-card");
+  bindGlow(".sd-color-btn");
 
   // Selector de esquema (Batch / Streaming / Medallion)
   var cards = document.querySelectorAll(".sd-schema-card");
@@ -42,6 +43,28 @@
         event.preventDefault();
         card.click();
       }
+    });
+  });
+
+  // Selector de paleta de colores
+  var colorButtons = document.querySelectorAll(".sd-color-btn");
+  var root = document.documentElement;
+
+  function setPalette(button) {
+    Array.prototype.forEach.call(colorButtons, function (b) {
+      b.classList.remove("active");
+    });
+    button.classList.add("active");
+
+    root.style.setProperty("--sd-accent", button.getAttribute("data-accent"));
+    root.style.setProperty("--sd-accent-2", button.getAttribute("data-accent-2"));
+    root.style.setProperty("--sd-accent-rgb", button.getAttribute("data-rgb"));
+    root.style.setProperty("--sd-accent2-rgb", button.getAttribute("data-rgb-2"));
+  }
+
+  Array.prototype.forEach.call(colorButtons, function (button) {
+    button.addEventListener("click", function () {
+      setPalette(button);
     });
   });
 

@@ -1,4 +1,4 @@
-"""Utilidades de interfaz: HTML/CSS/JS para el dashboard de Streamlit."""
+"""Utilidades de interfaz: HTML/CSS/JS + Bootstrap para el dashboard de Streamlit."""
 from __future__ import annotations
 
 from functools import lru_cache
@@ -10,6 +10,10 @@ from streamlit.components.v1 import html as components_html
 
 ASSETS_DIR = Path(__file__).resolve().parent.parent / "assets"
 
+BOOTSTRAP_CSS = "https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+BOOTSTRAP_ICONS = "https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+BOOTSTRAP_JS = "https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+
 
 @lru_cache(maxsize=None)
 def _asset(name: str) -> str:
@@ -19,64 +23,28 @@ def _asset(name: str) -> str:
     return path.read_text(encoding="utf-8")
 
 
-HERO_HTML = """
-<div class="sd-wrap">
-  <section class="sd-hero">
-    <h1>📊 Sales Data Engineering</h1>
-    <p>Plataforma de ingeniería de datos para extracción, transformación, procesamiento y análisis de ventas.</p>
-    <div class="sd-badges">
-      <span class="sd-badge">Python</span>
-      <span class="sd-badge">ETL / ELT</span>
-      <span class="sd-badge">SQL Server / Supabase</span>
-      <span class="sd-badge">Redpanda</span>
-      <span class="sd-badge">Databricks</span>
-      <span class="sd-badge">Delta Lake</span>
-    </div>
-  </section>
-
-  <div class="sd-schema-grid">
-    <div class="sd-schema-card active" tabindex="0"
-         data-detail="Batch: CSV/Supabase → ETL → Medallion (Bronze/Silver/Gold) → Dashboard.">
-      <h3>⚙️ Batch</h3>
-      <p>Datos históricos, validación y agregaciones.</p>
-    </div>
-    <div class="sd-schema-card" tabindex="0"
-         data-detail="Streaming: evento de venta → Redpanda (Kafka API) → consumidor → Delta Lake.">
-      <h3>⚡ Streaming</h3>
-      <p>Eventos en tiempo real con Redpanda.</p>
-    </div>
-    <div class="sd-schema-card" tabindex="0"
-         data-detail="Medallion: Bronze conserva, Silver limpia, Gold prepara datasets analíticos.">
-      <h3>🥈 Medallion</h3>
-      <p>Capas Bronze, Silver y Gold con Delta Lake.</p>
-    </div>
-  </div>
-
-  <div id="sd-schema-output" class="sd-schema-output">
-    Batch: CSV/Supabase → ETL → Medallion (Bronze/Silver/Gold) → Dashboard.
-  </div>
-</div>
-"""
-
-
 def inject_global_styles() -> None:
     """Inyecta CSS global en la app de Streamlit."""
     st.markdown(f"<style>{_asset('style.css')}</style>", unsafe_allow_html=True)
 
 
 def render_header() -> None:
-    """Renderiza el encabezado HTML con CSS y JS embebidos."""
+    """Renderiza el encabezado HTML con Bootstrap, CSS y JS embebidos."""
     document = f"""
 <!doctype html>
 <html lang="es">
 <head>
   <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link href="{BOOTSTRAP_CSS}" rel="stylesheet" />
+  <link href="{BOOTSTRAP_ICONS}" rel="stylesheet" />
   <style>{_asset('style.css')}</style>
 </head>
 <body>
-  {HERO_HTML}
+  {_asset('header.html')}
+  <script src="{BOOTSTRAP_JS}"></script>
   <script>{_asset('script.js')}</script>
 </body>
 </html>
 """
-    components_html(document, width=1180, height=320, scrolling=False)
+    components_html(document, width=1180, height=400, scrolling=False)
