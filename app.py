@@ -23,14 +23,16 @@ from auth import login_requerido
 from src.supabase_db import query, query_one, row_counts
 
 # -----------------------------------------------------------------------------
-# Configuración
+# Configuración (solo cuando app.py corre como script principal;
+# si lo importa login.py, la config ya fue definida allí)
 # -----------------------------------------------------------------------------
-st.set_page_config(
-    page_title="Sales Data Engineering",
-    page_icon="▲",
-    layout="wide",
-    initial_sidebar_state="expanded",
-)
+if __name__ == "__main__":
+    st.set_page_config(
+        page_title="Sales Data Engineering",
+        page_icon="▲",
+        layout="wide",
+        initial_sidebar_state="expanded",
+    )
 
 np.random.seed(42)
 
@@ -190,7 +192,15 @@ html, body, [class*="css"] { font-family: 'Inter', sans-serif !important; }
 }
 [data-testid="stAppViewContainer"] { background: transparent; }
 [data-testid="stHeader"] { background: rgba(10, 15, 26, 0.35); backdrop-filter: blur(8px); }
-.block-container { padding: 2rem 2rem 2.5rem 2rem; max-width: 1600px; }
+/* Resetea el centrado del login cuando el dashboard se muestra dentro de login.py */
+.block-container {
+  display: block !important;
+  align-items: initial !important;
+  justify-content: initial !important;
+  min-height: auto !important;
+  padding: 2rem 2rem 2.5rem 2rem;
+  max-width: 1600px;
+}
 
 /* Sidebar */
 [data-testid="stSidebar"] {
@@ -584,15 +594,16 @@ def render_charts() -> None:
 def main() -> None:
     inject_css()
 
-    # --- Autenticación: puerta de entrada es login.py (glassmorphism) ---
+    # --- Autenticación ---
+    # Si se entra desde login.py, la sesión ya está activa (auth=True).
+    # Si se ejecuta app.py directo, se usa el login de auth.py como respaldo.
     try:
         autenticado = bool(st.session_state["auth"])
     except Exception:
         autenticado = False
-    if not autenticado:
-        st.switch_page("login.py")
+    if not autenticado and not login_requerido():
         st.stop()
-    login_requerido()  # mantiene el botón "Cerrar sesión" en el sidebar
+    login_requerido()  # muestra "Cerrar sesión" en el sidebar
 
     # Aviso si Supabase no respondió y estamos usando datos ilustrativos
     if not SB["ok"]:

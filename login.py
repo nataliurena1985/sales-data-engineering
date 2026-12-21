@@ -17,7 +17,7 @@ from usuarios import validar_usuario
 st.set_page_config(
     page_title="Login | Sales Data Engineering",
     page_icon="▲",
-    layout="centered",
+    layout="wide",
 )
 
 APP_USER = os.getenv("APP_USER", "admin")
@@ -264,10 +264,12 @@ def render_card_end() -> None:
 def main() -> None:
     inject_css()
 
+    # Si ya hay sesión, mostramos el dashboard aquí mismo (misma app),
+    # evitando st.switch_page (Streamlit no navega a .py sueltos en la raíz).
     if st.session_state.get("auth"):
-        st.success("✅ Sesión iniciada")
-        if st.button("Ir al dashboard", use_container_width=True):
-            st.switch_page("app.py")
+        from app import main as dashboard_main
+
+        dashboard_main()
         st.stop()
 
     render_card_start()
