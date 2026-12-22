@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="520" viewBox="0 0 1280 520">
+  <defs>
+    <style>
+      .bg{fill:#f6f8fb}
+      .title{font:700 16px 'Segoe UI',Arial,sans-serif; fill:#0f2a4a}
+      .label{font:600 13px 'Segoe UI',Arial,sans-serif; fill:#1f2937}
+      .small{font:500 11px 'Segoe UI',Arial,sans-serif; fill:#475569}
+      .white{font:700 13px 'Segoe UI',Arial,sans-serif; fill:#ffffff}
+      .white-sm{font:500 11px 'Segoe UI',Arial,sans-serif; fill:#e2e8f0}
+      .arrow{stroke:#64748b;stroke-width:2.5;fill:none;marker-end:url(#ah)}
+      .arrow-teal{stroke:#14b8a6;stroke-width:2.5;fill:none;marker-end:url(#ah2)}
+    </style>
+    <filter id="sh" x="-4%" y="-6%" width="108%" height="125%">
+      <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#0f172a" flood-opacity="0.12"/>
+    </filter>
+    <marker id="ah" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L9,3 z" fill="#64748b"/>
+    </marker>
+    <marker id="ah2" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L9,3 z" fill="#14b8a6"/>
+    </marker>
+  </defs>
+  <rect class="bg" width="1280" height="520"/>
+
+  <text class="title" x="40" y="38">Arquitectura del proyecto - Flujos Batch y Streaming</text>
+  <text class="small" x="40" y="58">Sales Data Engineering (retail multicanal) | Supabase + Streamlit + Redpanda</text>
+
+  <!-- BATCH lane -->
+  <rect x="30" y="85" rx="14" ry="14" width="1220" height="170" fill="#ffffff" stroke="#dbe3ee" filter="url(#sh)"/>
+  <rect x="30" y="85" rx="14" ry="14" width="140" height="170" fill="#1e4d8c"/>
+  <text class="white" x="100" y="165" text-anchor="middle">FLUJO BATCH</text>
+  <text class="white-sm" x="100" y="185" text-anchor="middle">(implementado)</text>
+
+  <rect x="200" y="120" rx="10" ry="10" width="170" height="95" fill="#eff6ff" stroke="#93c5fd"/>
+  <text class="label" x="285" y="152" text-anchor="middle">Fuentes CSV</text>
+  <text class="small" x="285" y="172" text-anchor="middle">FactSales + 4 Dims</text>
+  <text class="small" x="285" y="188" text-anchor="middle">2,285,582 filas</text>
+
+  <line class="arrow" x1="370" y1="167" x2="420" y2="167"/>
+
+  <rect x="420" y="120" rx="10" ry="10" width="190" height="95" fill="#eff6ff" stroke="#93c5fd"/>
+  <text class="label" x="515" y="148" text-anchor="middle">ETL Python/Pandas</text>
+  <text class="small" x="515" y="170" text-anchor="middle">extract -&gt; transform</text>
+  <text class="small" x="515" y="186" text-anchor="middle">validate -&gt; load</text>
+
+  <line class="arrow" x1="610" y1="167" x2="660" y2="167"/>
+
+  <rect x="660" y="120" rx="10" ry="10" width="190" height="95" fill="#ecfdf5" stroke="#6ee7b7"/>
+  <text class="label" x="755" y="148" text-anchor="middle">Supabase (Postgres)</text>
+  <text class="small" x="755" y="170" text-anchor="middle">Modelo estrella</text>
+  <text class="small" x="755" y="186" text-anchor="middle">1 hecho + 4 dimensiones</text>
+
+  <line class="arrow" x1="850" y1="167" x2="900" y2="167"/>
+
+  <rect x="900" y="120" rx="10" ry="10" width="170" height="95" fill="#fff7ed" stroke="#fdba74"/>
+  <text class="label" x="985" y="152" text-anchor="middle">Streamlit App</text>
+  <text class="small" x="985" y="172" text-anchor="middle">login + dashboard</text>
+  <text class="small" x="985" y="188" text-anchor="middle">KPIs / filtros</text>
+
+  <line class="arrow" x1="1070" y1="167" x2="1115" y2="167"/>
+
+  <rect x="1115" y="130" rx="10" ry="10" width="115" height="75" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text class="label" x="1172" y="160" text-anchor="middle">Usuario</text>
+  <text class="small" x="1172" y="178" text-anchor="middle">negocio</text>
+
+  <!-- STREAMING lane -->
+  <rect x="30" y="290" rx="14" ry="14" width="1220" height="170" fill="#ffffff" stroke="#dbe3ee" filter="url(#sh)"/>
+  <rect x="30" y="290" rx="14" ry="14" width="140" height="170" fill="#0f766e"/>
+  <text class="white" x="100" y="365" text-anchor="middle">FLUJO</text>
+  <text class="white" x="100" y="385" text-anchor="middle">STREAMING</text>
+  <text class="white-sm" x="100" y="405" text-anchor="middle">(implementado)</text>
+
+  <rect x="200" y="325" rx="10" ry="10" width="170" height="95" fill="#f0fdfa" stroke="#5eead4"/>
+  <text class="label" x="285" y="355" text-anchor="middle">Producer</text>
+  <text class="small" x="285" y="375" text-anchor="middle">etl/stream_producer.py</text>
+  <text class="small" x="285" y="391" text-anchor="middle">eventos JSON</text>
+
+  <line class="arrow-teal" x1="370" y1="372" x2="420" y2="372"/>
+
+  <rect x="420" y="325" rx="10" ry="10" width="190" height="95" fill="#ccfbf1" stroke="#14b8a6"/>
+  <text class="label" x="515" y="352" text-anchor="middle">Redpanda</text>
+  <text class="small" x="515" y="372" text-anchor="middle">Topic: ventas_stream</text>
+  <text class="small" x="515" y="388" text-anchor="middle">Kafka API (SASL_SSL)</text>
+
+  <line class="arrow-teal" x1="610" y1="352" x2="660" y2="330"/>
+  <line class="arrow-teal" x1="610" y1="392" x2="660" y2="415"/>
+
+  <rect x="660" y="300" rx="10" ry="10" width="190" height="70" fill="#fff7ed" stroke="#fdba74"/>
+  <text class="label" x="755" y="328" text-anchor="middle">Dashboard Streaming</text>
+  <text class="small" x="755" y="346" text-anchor="middle">3_Streaming_Health.py</text>
+
+  <rect x="660" y="390" rx="10" ry="10" width="190" height="70" fill="#ecfdf5" stroke="#6ee7b7"/>
+  <text class="label" x="755" y="418" text-anchor="middle">Consumer -&gt; Supabase</text>
+  <text class="small" x="755" y="436" text-anchor="middle">tabla ventas_tiempo_real</text>
+
+  <line class="arrow-teal" x1="850" y1="425" x2="900" y2="425"/>
+
+  <rect x="900" y="390" rx="10" ry="10" width="170" height="70" fill="#ecfdf5" stroke="#6ee7b7"/>
+  <text class="label" x="985" y="418" text-anchor="middle">Supabase</text>
+  <text class="small" x="985" y="436" text-anchor="middle">public.ventas_tiempo_real</text>
+
+  <text class="small" x="900" y="345" text-anchor="start">Monitoreo en vivo (latencia, ventas, ranking)</text>
+</svg>

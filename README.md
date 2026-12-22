@@ -22,9 +22,15 @@ Somos un proyecto de datos enfocado en convertir información de ventas dispersa
 ## Objetivo
 Construir una arquitectura de datos que integre procesos Batch y Streaming, utilizando Python, SQL Server, Redpanda Cloud, Databricks y Azure.
 
-## Arquitectura
-- **Batch:** CSV/SQL Server -> ETL (Python/Pandas) -> Delta Lake (Bronze/Silver/Gold) -> Dashboard (Streamlit)
-- **Streaming:** Evento de venta -> Redpanda (Kafka API) -> Consumo -> Delta Lake -> Dashboard
+## Arquitectura del proyecto
+La arquitectura contempla dos flujos principales de procesamiento:
+
+### Diagrama en bloques (flujo implementado)
+
+![Arquitectura del proyecto - Sales Data Engineering](assets/arquitectura.svg)
+
+- **Batch:** CSV -> ETL (Python/Pandas) -> Supabase (modelo estrella) -> Dashboard (Streamlit)
+- **Streaming:** Producer (evento de venta) -> Redpanda (Kafka API, topic `ventas_stream`) -> Dashboard en vivo / Consumer -> Supabase (`ventas_tiempo_real`)
 
 ## Modelo de datos
 - Hecho: `FactSales` (OrderID, DateKey, channelKey, StoreKey, ProductKey, SalesQuantity, ReturnQuantity)
@@ -34,21 +40,21 @@ Construir una arquitectura de datos que integre procesos Batch y Streaming, util
 - `app.py` - Dashboard Streamlit (dark premium, Supabase; redirige a `login.py` si no hay sesión)
 - `login.py` - Página de login premium glassmorphism (RGB teal, animación fadeUp)
 - `auth.py` / `usuarios.py` - Autenticación básica del dashboard
-- `etl/` - Extract, Transform, Validation, Load, Pipeline
+- `etl/` - Extract, Transform, Validation, Load, Pipeline, Streaming (`stream_producer.py`, `stream_consumer.py`)
 - `src/` - Configuración, conexiones y utilidades UI (`src/ui.py`)
-- `assets/` - Diseño: `logo.png`, `header.html`, `style.css`, `script.js` (Bootstrap 5 + Bootstrap Icons por CDN)
+- `assets/` - Diseño e imágenes: `logo.png`, `header.html`, `style.css`, `script.js`, `star_schema.svg`, `arquitectura.svg`
 - `kafka/` - Productor de eventos
 - `databricks/` - Notebooks/scripts Bronze/Silver/Gold
-- `pages/` - Páginas del dashboard
+- `pages/` - Páginas del dashboard (`3_Streaming_Health.py`)
 - `data/` - Datos raw/processed
-- `Supabase` - Fuente de datos actual (1 hecho + 4 dimensiones)
+- `Supabase` - Fuente de datos actual (1 hecho + 4 dimensiones + `ventas_tiempo_real`)
 
-## Ejecuci?n (paso a paso)
+## Ejecución (paso a paso)
 ```powershell
 cd C:\Users\Claudia\Desktop\sales_data_v2
 streamlit run app.py
 # Alternativa (con login): python -m streamlit run login.py --server.address 0.0.0.0 --server.port 8501
-# Usuario: admin / Contrase?a: admin123
+# Usuario: admin / Contraseña: admin123
 # Nota: los datos se consultan desde Supabase (.env), no desde CSV locales.
 ```
 
@@ -105,7 +111,6 @@ python etl/stream_consumer.py --max 10 --guardar
 python etl/stream_consumer.py --max 10 --guardar --demo
 ```
 
-
 ## Diagrama ER (Star Schema)
 
 Diagrama del modelo estrella (Data Warehouse de ventas retail / Contoso). La tabla de hechos **FactVentas** queda al centro conectada 1:N con sus dimensiones.
@@ -121,5 +126,6 @@ Diagrama del modelo estrella (Data Warehouse de ventas retail / Contoso). La tab
 - **DimStores** (dónde): `StoreKey (PK)`, `StoreType`, `StoreName`, `ContinentName`, `RegionCountryName`.
 
 Relaciones: **1:N** desde cada dimensión hacia `FactVentas` (una fila de dimensión se relaciona con muchas ventas).
+
 ## Variables de entorno
 Copiar `.env.example` a `.env` y completar credenciales.
