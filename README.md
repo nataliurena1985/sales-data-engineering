@@ -43,11 +43,12 @@ Construir una arquitectura de datos que integre procesos Batch y Streaming, util
 - `data/` - Datos raw/processed
 - `Supabase` - Fuente de datos actual (1 hecho + 4 dimensiones)
 
-## Ejecución (paso a paso)
+## Ejecuci?n (paso a paso)
 ```powershell
 cd C:\Users\Claudia\Desktop\sales_data_v2
-python -m streamlit run login.py --server.address 0.0.0.0 --server.port 8501 # Login -> Dashboard
-# Usuario: admin / Contraseña: admin123
+streamlit run app.py
+# Alternativa (con login): python -m streamlit run login.py --server.address 0.0.0.0 --server.port 8501
+# Usuario: admin / Contrase?a: admin123
 # Nota: los datos se consultan desde Supabase (.env), no desde CSV locales.
 ```
 
