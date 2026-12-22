@@ -68,12 +68,12 @@ Resultado actual de validación: **21/21 checks OK** (conteos, nulos, duplicados
 
 ## Streaming en tiempo real (Redpanda)
 
-Redpanda es una plataforma de streaming compatible con la **API de Kafka** (usa el mismo protocolo que Kafka, pero m?s liviana de operar). En este proyecto se usa para simular/recibir **eventos de ventas en tiempo real**.
+Redpanda es una plataforma de streaming compatible con la **API de Kafka** (usa el mismo protocolo que Kafka, pero más liviana de operar). En este proyecto se usa para simular/recibir **eventos de ventas en tiempo real**.
 
-### C?mo funciona en este proyecto
+### Cómo funciona en este proyecto
 1. **Producer** (`etl/stream_producer.py`) genera eventos de venta (JSON) y los publica en el topic `ventas_stream` de Redpanda.
 2. **Redpanda** recibe y almacena los eventos en el topic (cola/stream).
-3. **Dashboard** (`pages/3_Streaming_Health.py`) se conecta a Redpanda y muestra en vivo la ?ltima venta, latencia aproximada, throughput y una tabla de los ?ltimos eventos.
+3. **Dashboard** (`pages/3_Streaming_Health.py`) se conecta a Redpanda y muestra en vivo la última venta, latencia aproximada, throughput y una tabla de los últimos eventos.
 4. **Consumer** (`etl/stream_consumer.py`) lee eventos del topic y (opcional) los guarda en Supabase en la tabla `public.ventas_tiempo_real`.
 
 > Importante: `3_Streaming_Health` muestra datos **en vivo** desde Redpanda (requiere producer enviando mensajes). El comando `--demo` del consumer guarda datos de prueba en Supabase sin necesidad de Redpanda.
@@ -90,13 +90,17 @@ REDPANDA_SECURITY_PROTOCOL=SASL_SSL
 
 ### Comandos
 ```powershell
-# 1) Enviar eventos de prueba a Redpanda (producer)
+# 1) Levantar el dashboard
+python -m streamlit run login.py --server.address 0.0.0.0 --server.port 8501
+# Login: admin / admin123 -> abrir la página "3_Streaming_Health"
+
+# 2) Enviar eventos de prueba a Redpanda (producer, en otra terminal)
 python etl/stream_producer.py --count 0 --interval 2   # 0 = infinito, Ctrl+C para parar
 
-# 2) Consumir eventos de Redpanda y guardarlos en Supabase
+# 3) Consumir eventos de Redpanda y guardarlos en Supabase (opcional)
 python etl/stream_consumer.py --max 10 --guardar
 
-# 3) Prueba local SIN Redpanda (genera e inserta en ventas_tiempo_real)
+# 4) Prueba local SIN Redpanda (genera e inserta en ventas_tiempo_real)
 python etl/stream_consumer.py --max 10 --guardar --demo
 ```
 
@@ -110,11 +114,11 @@ Diagrama del modelo estrella (Data Warehouse de ventas retail / Contoso). La tab
 ### Tablas y campos (referencia)
 
 - **FactVentas** (hechos, centro): `SaleKey (PK)`, `DateKey (FK)`, `ChannelKey (FK)`, `ProductKey (FK)`, `StoreKey (FK)`, `Quantity`, `TotalAmount`.
-- **DimCalendar** (cu?ndo): `DateKey (PK)`.
-- **DimChannel** (c?mo): `ChannelKey (PK)`, `ChannelName`.
-- **DimProduct** (qu?): `ProductKey (PK)`, `ProductDescription`, `Manufacturer`, `BrandName`, `Classlase`, `ColorName`, `Size`, `UnitPrice`, `UnitCost`, `ProductSubcategoryName`, `ProductCategory`.
-- **DimStores** (d?nde): `StoreKey (PK)`, `StoreType`, `StoreName`, `ContinentName`, `RegionCountryName`.
+- **DimCalendar** (cuándo): `DateKey (PK)`.
+- **DimChannel** (cómo): `ChannelKey (PK)`, `ChannelName`.
+- **DimProduct** (qué): `ProductKey (PK)`, `ProductDescription`, `Manufacturer`, `BrandName`, `Classlase`, `ColorName`, `Size`, `UnitPrice`, `UnitCost`, `ProductSubcategoryName`, `ProductCategory`.
+- **DimStores** (dónde): `StoreKey (PK)`, `StoreType`, `StoreName`, `ContinentName`, `RegionCountryName`.
 
-Relaciones: **1:N** desde cada dimensi?n hacia `FactVentas` (una fila de dimensi?n se relaciona con muchas ventas).
+Relaciones: **1:N** desde cada dimensión hacia `FactVentas` (una fila de dimensión se relaciona con muchas ventas).
 ## Variables de entorno
 Copiar `.env.example` a `.env` y completar credenciales.
