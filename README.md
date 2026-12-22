@@ -101,9 +101,13 @@ python etl/stream_consumer.py --max 10 --guardar --demo
 ```
 
 
-## Diagrama ER (Star Schema) - referencia
+## Diagrama ER (Star Schema)
 
-El modelo estrella del proyecto (Data Warehouse de ventas retail) est? formado por:
+Diagrama del modelo estrella (Data Warehouse de ventas retail / Contoso). La tabla de hechos **FactVentas** queda al centro conectada 1:N con sus dimensiones.
+
+![Diagrama Estrella - Sales Data](assets/star_schema.svg)
+
+### Tablas y campos (referencia)
 
 - **FactVentas** (hechos, centro): `SaleKey (PK)`, `DateKey (FK)`, `ChannelKey (FK)`, `ProductKey (FK)`, `StoreKey (FK)`, `Quantity`, `TotalAmount`.
 - **DimCalendar** (cu?ndo): `DateKey (PK)`.
@@ -111,6 +115,6 @@ El modelo estrella del proyecto (Data Warehouse de ventas retail) est? formado p
 - **DimProduct** (qu?): `ProductKey (PK)`, `ProductDescription`, `Manufacturer`, `BrandName`, `Classlase`, `ColorName`, `Size`, `UnitPrice`, `UnitCost`, `ProductSubcategoryName`, `ProductCategory`.
 - **DimStores** (d?nde): `StoreKey (PK)`, `StoreType`, `StoreName`, `ContinentName`, `RegionCountryName`.
 
-Relaciones: **1:N** desde cada dimensi?n hacia `FactVentas` (una dimensi?n se relaciona con muchas ventas).
+Relaciones: **1:N** desde cada dimensi?n hacia `FactVentas` (una fila de dimensi?n se relaciona con muchas ventas).
 ## Variables de entorno
 Copiar `.env.example` a `.env` y completar credenciales.
