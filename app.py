@@ -595,15 +595,19 @@ def main() -> None:
     inject_css()
 
     # --- Autenticación ---
-    # Si se entra desde login.py, la sesión ya está activa (auth=True).
+    # Si se entra desde login.py, la sesión ya está activa (auth/autenticado=True).
     # Si se ejecuta app.py directo, se usa el login de auth.py como respaldo.
-    try:
-        autenticado = bool(st.session_state["auth"])
-    except Exception:
-        autenticado = False
-    if not autenticado and not login_requerido():
-        st.stop()
-    login_requerido()  # muestra "Cerrar sesión" en el sidebar
+    autenticado = bool(st.session_state.get("auth") or st.session_state.get("autenticado"))
+    if not autenticado:
+        if not login_requerido():
+            st.stop()
+    else:
+        # Sesión ya activa (viene de login.py): mostrar botón cerrar sesión en sidebar
+        with st.sidebar:
+            st.caption(f"Sesión: {st.session_state.get('usuario', '')}")
+            if st.button("Cerrar sesión", key="logout_sidebar_main", use_container_width=True):
+                st.session_state.clear()
+                st.rerun()
 
     # Aviso si Supabase no respondió y estamos usando datos ilustrativos
     if not SB["ok"]:

@@ -66,5 +66,39 @@ Resultado actual de validación: **21/21 checks OK** (conteos, nulos, duplicados
 - KPIs superiores calculados desde Supabase: registros totales, tablas activas, última fecha y errores de calidad.
 - Contenido principal en 2 columnas (gráfico de filas + arquitectura).
 
+## Streaming en tiempo real (Redpanda)
+
+Redpanda es una plataforma de streaming compatible con la **API de Kafka** (usa el mismo protocolo que Kafka, pero m?s liviana de operar). En este proyecto se usa para simular/recibir **eventos de ventas en tiempo real**.
+
+### C?mo funciona en este proyecto
+1. **Producer** (`etl/stream_producer.py`) genera eventos de venta (JSON) y los publica en el topic `ventas_stream` de Redpanda.
+2. **Redpanda** recibe y almacena los eventos en el topic (cola/stream).
+3. **Dashboard** (`pages/3_Streaming_Health.py`) se conecta a Redpanda y muestra en vivo la ?ltima venta, latencia aproximada, throughput y una tabla de los ?ltimos eventos.
+4. **Consumer** (`etl/stream_consumer.py`) lee eventos del topic y (opcional) los guarda en Supabase en la tabla `public.ventas_tiempo_real`.
+
+> Importante: `3_Streaming_Health` muestra datos **en vivo** desde Redpanda (requiere producer enviando mensajes). El comando `--demo` del consumer guarda datos de prueba en Supabase sin necesidad de Redpanda.
+
+### Variables `.env` (Redpanda)
+```env
+REDPANDA_BROKERS=<bootstrap-server>:9092
+REDPANDA_USER=<usuario>
+REDPANDA_PASSWORD=<password>
+REDPANDA_TOPIC=ventas_stream
+REDPANDA_SASL_MECHANISM=SCRAM-SHA-256
+REDPANDA_SECURITY_PROTOCOL=SASL_SSL
+```
+
+### Comandos
+```powershell
+# 1) Enviar eventos de prueba a Redpanda (producer)
+python etl/stream_producer.py --count 0 --interval 2   # 0 = infinito, Ctrl+C para parar
+
+# 2) Consumir eventos de Redpanda y guardarlos en Supabase
+python etl/stream_consumer.py --max 10 --guardar
+
+# 3) Prueba local SIN Redpanda (genera e inserta en ventas_tiempo_real)
+python etl/stream_consumer.py --max 10 --guardar --demo
+```
+
 ## Variables de entorno
 Copiar `.env.example` a `.env` y completar credenciales.

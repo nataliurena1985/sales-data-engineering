@@ -9,7 +9,7 @@ def login_requerido() -> bool:
     if st.session_state.get("autenticado"):
         with st.sidebar:
             st.caption(f"Sesión: {st.session_state.get('usuario', '')}")
-            if st.button("Cerrar sesión", use_container_width=True):
+            if st.button("Cerrar sesión", key="logout_sidebar", use_container_width=True):
                 st.session_state.clear()
                 st.rerun()
         return True

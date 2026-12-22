@@ -264,12 +264,14 @@ def render_card_end() -> None:
 def main() -> None:
     inject_css()
 
-    # Si ya hay sesión, mostramos el dashboard aquí mismo (misma app),
-    # evitando st.switch_page (Streamlit no navega a .py sueltos en la raíz).
+        # Si ya hay sesi?n, mostramos el dashboard aqu? mismo (misma app),
+    # evitando st.switch_page (Streamlit no navega a .py sueltos en la ra?z).
     if st.session_state.get("auth"):
-        from app import main as dashboard_main
+        import importlib
+        import app as app_module
 
-        dashboard_main()
+        importlib.reload(app_module)
+        app_module.main()
         st.stop()
 
     render_card_start()
