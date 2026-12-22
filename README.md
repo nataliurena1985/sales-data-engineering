@@ -100,5 +100,17 @@ python etl/stream_consumer.py --max 10 --guardar
 python etl/stream_consumer.py --max 10 --guardar --demo
 ```
 
+
+## Diagrama ER (Star Schema) - referencia
+
+El modelo estrella del proyecto (Data Warehouse de ventas retail) est? formado por:
+
+- **FactVentas** (hechos, centro): `SaleKey (PK)`, `DateKey (FK)`, `ChannelKey (FK)`, `ProductKey (FK)`, `StoreKey (FK)`, `Quantity`, `TotalAmount`.
+- **DimCalendar** (cu?ndo): `DateKey (PK)`.
+- **DimChannel** (c?mo): `ChannelKey (PK)`, `ChannelName`.
+- **DimProduct** (qu?): `ProductKey (PK)`, `ProductDescription`, `Manufacturer`, `BrandName`, `Classlase`, `ColorName`, `Size`, `UnitPrice`, `UnitCost`, `ProductSubcategoryName`, `ProductCategory`.
+- **DimStores** (d?nde): `StoreKey (PK)`, `StoreType`, `StoreName`, `ContinentName`, `RegionCountryName`.
+
+Relaciones: **1:N** desde cada dimensi?n hacia `FactVentas` (una dimensi?n se relaciona con muchas ventas).
 ## Variables de entorno
 Copiar `.env.example` a `.env` y completar credenciales.
